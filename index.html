@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AutoDrive Shop — автозапчасти, масла, шины, аккумуляторы и автомобильная электроника.">
+  <title>AutoDrive Shop — автотовары и автозапчасти</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#catalog" aria-label="AutoDrive Shop — каталог">
+        <span class="brand-mark">AD</span>
+        <span class="brand-text">
+          <strong>AutoDrive</strong>
+          <small>auto parts store</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link active" id="catalog-nav" href="#catalog">Каталог</a>
+        <a class="nav-link cart-nav" id="cart-nav" href="#cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20.5 8H6"></path>
+            <circle cx="10" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+          </svg>
+          <span>Корзина</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="catalog-view" aria-labelledby="catalog-title">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">Всё для вашего автомобиля</span>
+          <h1 id="catalog-title">Надёжные детали.<br><span>Уверенное движение.</span></h1>
+          <p>Оригинальные автотовары и проверенные аналоги для обслуживания, ремонта и тюнинга вашего автомобиля.</p>
+          <a class="button button-primary hero-button" href="#products-grid">
+            Перейти к товарам
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="hero-stats" aria-label="Преимущества магазина">
+          <div>
+            <strong>20</strong>
+            <span>позиций в каталоге</span>
+          </div>
+          <div>
+            <strong>2 года</strong>
+            <span>гарантии на детали</span>
+          </div>
+          <div>
+            <strong>1 день</strong>
+            <span>быстрая отправка</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <label class="search-box">
+          <span class="sr-only">Поиск по каталогу</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+          <input id="search-input" type="search" placeholder="Название, категория или артикул" autocomplete="off">
+        </label>
+
+        <label class="sort-box">
+          <span class="sr-only">Сортировка товаров</span>
+          <select id="sort-select">
+            <option value="featured">Сначала рекомендуемые</option>
+            <option value="price-asc">Сначала дешёвые</option>
+            <option value="price-desc">Сначала дорогие</option>
+            <option value="title">По названию</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="category-filters" id="category-filters" role="group" aria-label="Фильтр по категориям"></div>
+
+      <div class="catalog-meta">
+        <p id="results-count"></p>
+        <button class="text-button" type="button" data-reset-filters hidden>Сбросить фильтры</button>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+
+      <div class="empty-state" id="empty-catalog" hidden>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4M8 11h6"></path>
+          </svg>
+        </div>
+        <h2>Ничего не найдено</h2>
+        <p>Попробуйте изменить поисковый запрос или выбрать другую категорию.</p>
+        <button class="button button-secondary" type="button" data-reset-filters>Показать все товары</button>
+      </div>
+    </section>
+
+    <section class="view" id="product-view" aria-label="Страница товара">
+      <div id="product-content"></div>
+    </section>
+
+    <section class="view" id="cart-view" aria-labelledby="cart-title">
+      <div class="section-heading">
+        <span class="eyebrow">Ваш заказ</span>
+        <h1 id="cart-title">Корзина</h1>
+        <p id="cart-summary"></p>
+      </div>
+      <div id="cart-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand footer-brand" href="#catalog">
+        <span class="brand-mark">AD</span>
+        <span class="brand-text">
+          <strong>AutoDrive</strong>
+          <small>auto parts store</small>
+        </span>
+      </a>
+      <p>Автотовары с доставкой по всей России.</p>
+    </div>
+    <div class="footer-contacts">
+      <a href="tel:+78005553535">8 800 555-35-35</a>
+      <a href="mailto:info@autodrive.shop">info@autodrive.shop</a>
+      <span>Ежедневно, 09:00–21:00</span>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>
